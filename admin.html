@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | AudioKitob</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Extra styles for admin panel */
+        .admin-container {
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-back:hover { color: var(--text-primary); }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: white;
+            font-family: inherit;
+        }
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: black;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-submit:hover {
+            transform: scale(1.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        th {
+            background-color: #222;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .action-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .action-btn:hover { background: #ff6b81; }
+        
+        .table-cover {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-cogs"></i> Admin Panel</h1>
+            <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Bosh sahifaga qaytish</a>
+        </div>
+
+        <div style="background-color: var(--card-bg); padding: 30px; border-radius: 8px;">
+            <h2 style="margin-bottom: 20px;">Yangi Kitob Qo'shish</h2>
+            <form id="add-book-form">
+                <div class="form-group">
+                    <label>Kitob nomi</label>
+                    <input type="text" id="book-title" required placeholder="Masalan: Garri Potter">
+                </div>
+                <div class="form-group">
+                    <label>Muallif</label>
+                    <input type="text" id="book-author" required placeholder="Masalan: J.K. Rouling">
+                </div>
+                <div class="form-group">
+                    <label>Muqova rasmi (Kompyuterdan tanlang)</label>
+                    <input type="file" id="book-cover" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label>Audio manba (Kompyuterdan MP3 tanlang)</label>
+                    <input type="file" id="book-audio" accept="audio/*" required>
+                </div>
+                <button type="submit" class="btn-submit">Kitobni saqlash</button>
+            </form>
+        </div>
+
+        <h2 style="margin-top: 40px;">Barcha Kitoblar</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Muqova</th>
+                    <th>Kitob nomi</th>
+                    <th>Muallif</th>
+                    <th>Harakatlar</th>
+                </tr>
+            </thead>
+            <tbody id="books-table-body">
+                <!-- Books will be injected here via JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

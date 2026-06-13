@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioKitob | Tinglang va zavqlaning</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-headphones"></i>
+                <span>AudioKitob</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><i class="fas fa-home"></i> Bosh sahifa</li>
+                    <li><i class="fas fa-search"></i> Qidiruv</li>
+                    <li><i class="fas fa-book"></i> Kutubxona</li>
+                    <li onclick="window.location.href='admin.html'"><i class="fas fa-cog"></i> Admin Panel</li>
+                </ul>
+            </nav>
+            <div class="playlists">
+                <h3>Sevimlilar</h3>
+                <ul>
+                    <li>Dostonlar</li>
+                    <li>Biznes va Motivatsiya</li>
+                    <li>Jahon adabiyoti</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h2>Siz uchun tavsiyalar</h2>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Foydalanuvchi&background=random" alt="User">
+                </div>
+            </header>
+
+            <section class="book-grid" id="book-grid">
+                <!-- Books will be injected here via JS -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Audio Player (Bottom Fixed) -->
+    <div class="player-container">
+        <div class="now-playing">
+            <img id="player-cover" src="https://via.placeholder.com/60" alt="Cover" class="hidden">
+            <div class="book-info">
+                <h4 id="player-title">Kitob tanlang</h4>
+                <p id="player-author">Muallif</p>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button id="btn-prev"><i class="fas fa-step-backward"></i></button>
+                <button id="btn-play" class="play-btn"><i class="fas fa-play"></i></button>
+                <button id="btn-next"><i class="fas fa-step-forward"></i></button>
+            </div>
+            <div class="progress-container">
+                <span id="time-current">0:00</span>
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <span id="time-total">0:00</span>
+            </div>
+        </div>
+
+        <div class="volume-control">
+            <i class="fas fa-volume-up"></i>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audio-element" src=""></audio>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
